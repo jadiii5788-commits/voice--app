@@ -9,14 +9,14 @@
   :root {
     --bg:#0a0a0f;--surface:#12121a;--surface2:#1a1a26;
     --border:rgba(255,255,255,0.08);--border-bright:rgba(255,255,255,0.15);
-    --accent-de:#e8b86d;--accent-fr:#6d9ee8;--accent-en:#6de8b8;
+    --accent-de:#e8b86d;--accent-fr:#6d9ee8;--accent-en:#6de8b8;--accent-ur:#e86d9e;
     --text:#f0ede8;--text-muted:#7a7891;--text-dim:#3a384a;
     --radius:12px;--radius-sm:8px;
   }
   *{box-sizing:border-box;margin:0;padding:0;}
   body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:2rem 1.5rem;}
   body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 80% 40% at 20% 10%,rgba(109,158,232,0.07) 0%,transparent 60%),radial-gradient(ellipse 60% 50% at 80% 80%,rgba(232,184,109,0.06) 0%,transparent 60%);pointer-events:none;}
-  .wrap{max-width:820px;margin:0 auto;position:relative;}
+  .wrap{max-width:900px;margin:0 auto;position:relative;}
   header{margin-bottom:2rem;}
   .logo{display:flex;align-items:center;gap:12px;margin-bottom:6px;}
   .logo-icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--accent-de),var(--accent-fr));display:flex;align-items:center;justify-content:center;font-size:20px;}
@@ -34,18 +34,22 @@
   .btn.primary:disabled{opacity:.4;cursor:not-allowed;}
   .btn.de-btn{border-color:rgba(232,184,109,.4);color:var(--accent-de);}
   .btn.fr-btn{border-color:rgba(109,158,232,.4);color:var(--accent-fr);}
-  .btn.dl-btn{border-color:rgba(109,232,184,.4);color:var(--accent-en);font-size:.8rem;padding:7px 14px;}
+  .btn.en-btn{border-color:rgba(109,232,184,.4);color:var(--accent-en);}
+  .btn.ur-btn{border-color:rgba(232,109,158,.4);color:var(--accent-ur);}
+  .btn.dl-btn{font-size:.8rem;padding:7px 14px;border-color:rgba(255,255,255,.2);}
   .btn.dl-btn:disabled{opacity:.3;cursor:not-allowed;}
   .lang-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
   .lang-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem;position:relative;overflow:hidden;}
   .lang-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
   .lang-card.de::before{background:var(--accent-de);}
   .lang-card.fr::before{background:var(--accent-fr);}
+  .lang-card.en::before{background:var(--accent-en);}
+  .lang-card.ur::before{background:var(--accent-ur);}
   .lang-header{display:flex;align-items:center;gap:10px;margin-bottom:12px;}
   .lang-flag{font-size:1.4rem;}
   .lang-title{font-size:1rem;font-weight:700;}
   .lang-sub{font-size:.72rem;font-family:'DM Mono',monospace;color:var(--text-muted);}
-  .output-box{min-height:90px;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.9rem;line-height:1.65;color:var(--text-muted);margin-bottom:12px;word-break:break-word;}
+  .output-box{min-height:80px;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);font-size:.9rem;line-height:1.65;color:var(--text-muted);margin-bottom:12px;word-break:break-word;}
   .output-box.filled{color:var(--text);}
   .card-btns{display:flex;gap:6px;flex-wrap:wrap;}
   .status-bar{display:flex;align-items:center;gap:8px;font-size:.78rem;font-family:'DM Mono',monospace;color:var(--text-muted);margin-top:10px;min-height:20px;}
@@ -58,22 +62,21 @@
   .audio-wrap.show{display:block;}
   audio{width:100%;margin-top:6px;border-radius:6px;}
   .info-box{background:rgba(109,232,184,0.06);border:1px solid rgba(109,232,184,0.15);border-radius:var(--radius-sm);padding:10px 14px;font-size:0.78rem;font-family:'DM Mono',monospace;color:var(--accent-en);margin-bottom:1rem;line-height:1.6;}
-  @media(max-width:560px){.lang-grid{grid-template-columns:1fr;}}
+  @media(max-width:600px){.lang-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
 <div class="wrap">
-
   <header>
     <div class="logo">
       <div class="logo-icon">🌍</div>
       <h1>VoiceTranslate Pro</h1>
     </div>
-    <div class="tagline">// English → German & French · Free · MP3 Download</div>
+    <div class="tagline">// English → German · French · English · Urdu · Free · MP3 Download</div>
   </header>
 
   <div class="info-box">
-    ✅ Translation: MyMemory (FREE) &nbsp;|&nbsp; ✅ Voice: Google TTS (FREE) &nbsp;|&nbsp; ✅ Download: MP3 format
+    ✅ Translation: MyMemory (FREE) &nbsp;|&nbsp; ✅ Voice: Google TTS (FREE) &nbsp;|&nbsp; ✅ 4 Languages &nbsp;|&nbsp; ✅ MP3 Download
   </div>
 
   <div class="card">
@@ -90,6 +93,36 @@
   </div>
 
   <div class="lang-grid">
+    <!-- English -->
+    <div class="lang-card en">
+      <div class="lang-header">
+        <span class="lang-flag">🇬🇧</span>
+        <div><div class="lang-title">English</div><div class="lang-sub">Original Text — Audio</div></div>
+      </div>
+      <div class="output-box" id="enOutput">Original text will appear here...</div>
+      <div class="card-btns">
+        <button class="btn en-btn" onclick="playAudio('en')">▶ Play</button>
+        <button class="btn dl-btn" id="enDownload" onclick="downloadAudio('en')" disabled>↓ MP3</button>
+        <button class="btn" style="font-size:.78rem;padding:7px 12px" onclick="copyText('en')">⎘ Copy</button>
+      </div>
+      <div class="audio-wrap" id="enAudioWrap"><audio id="enAudio" controls></audio></div>
+    </div>
+
+    <!-- Urdu -->
+    <div class="lang-card ur">
+      <div class="lang-header">
+        <span class="lang-flag">🇵🇰</span>
+        <div><div class="lang-title">Urdu</div><div class="lang-sub">اردو</div></div>
+      </div>
+      <div class="output-box" id="urOutput">Translation will appear here...</div>
+      <div class="card-btns">
+        <button class="btn ur-btn" onclick="playAudio('ur')">▶ Play</button>
+        <button class="btn dl-btn" id="urDownload" onclick="downloadAudio('ur')" disabled>↓ MP3</button>
+        <button class="btn" style="font-size:.78rem;padding:7px 12px" onclick="copyText('ur')">⎘ Copy</button>
+      </div>
+      <div class="audio-wrap" id="urAudioWrap"><audio id="urAudio" controls></audio></div>
+    </div>
+
     <!-- German -->
     <div class="lang-card de">
       <div class="lang-header">
@@ -99,12 +132,10 @@
       <div class="output-box" id="deOutput">Translation will appear here...</div>
       <div class="card-btns">
         <button class="btn de-btn" onclick="playAudio('de')">▶ Play</button>
-        <button class="btn dl-btn" id="deDownload" onclick="downloadAudio('de')" disabled>↓ Download MP3</button>
+        <button class="btn dl-btn" id="deDownload" onclick="downloadAudio('de')" disabled>↓ MP3</button>
         <button class="btn" style="font-size:.78rem;padding:7px 12px" onclick="copyText('de')">⎘ Copy</button>
       </div>
-      <div class="audio-wrap" id="deAudioWrap">
-        <audio id="deAudio" controls></audio>
-      </div>
+      <div class="audio-wrap" id="deAudioWrap"><audio id="deAudio" controls></audio></div>
     </div>
 
     <!-- French -->
@@ -116,30 +147,21 @@
       <div class="output-box" id="frOutput">Translation will appear here...</div>
       <div class="card-btns">
         <button class="btn fr-btn" onclick="playAudio('fr')">▶ Play</button>
-        <button class="btn dl-btn" id="frDownload" onclick="downloadAudio('fr')" disabled>↓ Download MP3</button>
+        <button class="btn dl-btn" id="frDownload" onclick="downloadAudio('fr')" disabled>↓ MP3</button>
         <button class="btn" style="font-size:.78rem;padding:7px 12px" onclick="copyText('fr')">⎘ Copy</button>
       </div>
-      <div class="audio-wrap" id="frAudioWrap">
-        <audio id="frAudio" controls></audio>
-      </div>
+      <div class="audio-wrap" id="frAudioWrap"><audio id="frAudio" controls></audio></div>
     </div>
   </div>
-
 </div>
 
 <script>
-let deText = "", frText = "";
-let deAudioUrl = "", frAudioUrl = "";
+let texts = { en: '', ur: '', de: '', fr: '' };
+let audioUrls = { en: '', ur: '', de: '', fr: '' };
 
 function setStatus(msg, state) {
   document.getElementById('statusText').textContent = msg;
   document.getElementById('statusDot').className = 'dot' + (state ? ' ' + state : '');
-}
-
-// Google TTS URL generator - completely free!
-function getGoogleTTSUrl(text, lang) {
-  const encoded = encodeURIComponent(text);
-  return `https://translate.google.com/translate_tts?ie=UTF-8&q=${encoded}&tl=${lang}&client=tw-ob`;
 }
 
 async function translateAll() {
@@ -147,27 +169,38 @@ async function translateAll() {
   if (!input) { setStatus('Pehle kuch text likho!', 'error'); return; }
 
   document.getElementById('translateBtn').disabled = true;
-  setStatus('Translating...', 'active');
+  setStatus('Translating all 4 languages...', 'active');
+
+  // English same text hai
+  texts.en = input;
+  document.getElementById('enOutput').textContent = input;
+  document.getElementById('enOutput').classList.add('filled');
 
   try {
-    const [deRes, frRes] = await Promise.all([
+    // Urdu, German, French translate karo
+    const [urRes, deRes, frRes] = await Promise.all([
+      fetch(`/translate?text=${encodeURIComponent(input)}&lang=ur`).then(r => r.json()),
       fetch(`/translate?text=${encodeURIComponent(input)}&lang=de`).then(r => r.json()),
       fetch(`/translate?text=${encodeURIComponent(input)}&lang=fr`).then(r => r.json())
     ]);
 
-    deText = deRes.result;
-    frText = frRes.result;
+    texts.ur = urRes.result;
+    texts.de = deRes.result;
+    texts.fr = frRes.result;
 
-    document.getElementById('deOutput').textContent = deText;
-    document.getElementById('deOutput').classList.add('filled');
-    document.getElementById('frOutput').textContent = frText;
-    document.getElementById('frOutput').classList.add('filled');
+    ['ur','de','fr'].forEach(l => {
+      const el = document.getElementById(l+'Output');
+      el.textContent = texts[l];
+      el.classList.add('filled');
+    });
 
-    setStatus('Generating audio...', 'active');
+    setStatus('Generating audio for all languages...', 'active');
 
-    // Generate Google TTS audio via server proxy
-    await generateAudio('de');
-    await generateAudio('fr');
+    // Audio generate karo sab ke liye
+    await generateAudio('en', input, 'en');
+    await generateAudio('ur', texts.ur, 'ur');
+    await generateAudio('de', texts.de, 'de');
+    await generateAudio('fr', texts.fr, 'fr');
 
     setStatus('✓ Sab ready hai! Play ya Download karo 🎉', 'done');
 
@@ -177,67 +210,56 @@ async function translateAll() {
   document.getElementById('translateBtn').disabled = false;
 }
 
-async function generateAudio(lang) {
-  const text = lang === 'de' ? deText : frText;
-  const ttsLang = lang === 'de' ? 'de' : 'fr';
-
+async function generateAudio(lang, text, ttsLang) {
   try {
-    // Fetch audio via our server (avoids CORS)
     const res = await fetch(`/tts?text=${encodeURIComponent(text)}&lang=${ttsLang}`);
     if (!res.ok) throw new Error('TTS failed');
-
     const blob = await res.blob();
     const url = URL.createObjectURL(blob);
-
-    if (lang === 'de') {
-      deAudioUrl = url;
-      document.getElementById('deAudio').src = url;
-      document.getElementById('deAudioWrap').classList.add('show');
-      document.getElementById('deDownload').disabled = false;
-    } else {
-      frAudioUrl = url;
-      document.getElementById('frAudio').src = url;
-      document.getElementById('frAudioWrap').classList.add('show');
-      document.getElementById('frDownload').disabled = false;
-    }
+    audioUrls[lang] = url;
+    document.getElementById(lang+'Audio').src = url;
+    document.getElementById(lang+'AudioWrap').classList.add('show');
+    document.getElementById(lang+'Download').disabled = false;
   } catch(e) {
-    console.error('Audio error:', e);
+    console.error(`Audio error for ${lang}:`, e);
   }
 }
 
 function playAudio(lang) {
-  document.getElementById(lang + 'Audio').play();
+  const audio = document.getElementById(lang+'Audio');
+  if (audio.src) audio.play();
+  else setStatus('Pehle translate karo!', 'error');
 }
 
 function downloadAudio(lang) {
-  const text = lang === 'de' ? deText : frText;
-  if (!text) { setStatus('Pehle translate karo!', 'error'); return; }
-  setStatus('Download shuru ho rahi hai... ruko!', 'active');
-  const ttsLang = lang === 'de' ? 'de' : 'fr';
+  const url = audioUrls[lang];
+  if (!url) return;
   const a = document.createElement('a');
-  a.href = `/tts?text=${encodeURIComponent(text)}&lang=${ttsLang}&download=1`;
+  a.href = url;
   a.download = `voice_${lang}_${Date.now()}.mp3`;
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
-  setStatus('✅ MP3 download ho rahi hai — Downloads folder check karo!', 'done');
+  setStatus('MP3 download ho gayi! 🎉', 'done');
 }
+
 function copyText(lang) {
-  const t = lang === 'de' ? deText : frText;
+  const t = texts[lang];
   if (t) navigator.clipboard.writeText(t).then(() => setStatus('Copied!', 'done'));
 }
 
 function clearAll() {
   document.getElementById('inputText').value = '';
-  ['de','fr'].forEach(l => {
+  ['en','ur','de','fr'].forEach(l => {
     const el = document.getElementById(l+'Output');
-    el.textContent = 'Translation will appear here...';
+    el.textContent = l === 'en' ? 'Original text will appear here...' : 'Translation will appear here...';
     el.classList.remove('filled');
     document.getElementById(l+'AudioWrap').classList.remove('show');
     document.getElementById(l+'Download').disabled = true;
     document.getElementById(l+'Audio').src = '';
+    audioUrls[l] = '';
+    texts[l] = '';
   });
-  deText = ''; frText = ''; deAudioUrl = ''; frAudioUrl = '';
   setStatus('Cleared — ready for new text.');
 }
 </script>
